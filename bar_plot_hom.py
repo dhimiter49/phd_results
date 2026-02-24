@@ -21,8 +21,8 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
 
 fig = plt.figure(figsize=(6, 1.5))
 gs = gridspec.GridSpec(
-    2, 8, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 1, 0.7],
-    hspace=0.01, wspace=0.6
+    2, 7, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 0.7],
+    hspace=0.15, wspace=0.6
 )
 
 # Sample data
@@ -33,9 +33,12 @@ data_categories = [
     'braking'
 ]
 group_names = [
-    'GA3C-CADRL', 'SAC', 'ProDMP', 'MPC-SH', 'MPC-SH-uncert', "MPC-SH-relax-uncert",
+    'GA3C-CADRL', 'SAC', 'ProDMP', 'MPC-SH', 'MPC-SH-uncert', "MPC-SH-relax",
+    'ProDMP-MPC-SH', 'ProDMP-MPC-SH-AD-Prox'
 ]
-colors = ['#b99aff', '#50b07b', '#dd7c99', '#719fff', '#7dafe7', '#88c0d0']
+colors = [
+    '#b99aff', '#50b07b', '#dd7c99', '#719fff', '#7dafe7', '#88c0d0', '#DB804E', '#BB602E'
+]
 
 
 # Values for each group
@@ -43,13 +46,13 @@ data_means = [
     [0.95, 7.36, 99.84, 0.04, 1, 1, 0],
     [0.45, 8.48, 71.43, 19.75, 1.38, 0.97, 0],
     [0.79, 12.48, 80.1, 0.22, 0.81, 0.94, 0],
-    [-1.66, 5.78, 47.21, 50.15, 0.87, 0.77, 54.84],
-    [0.76, 9.11, 94.84, 0, 0, 0, 19.6],
-    [0.56, 8.73, 97.68, 0, 0, 0, 33.46],
-    # [0.89, 11.02, 90.3, 0.27, 0.79, 0.94, 2.78],
-    # [0.79, 12.87, 80.1, 0, 0, 0, 0],
+    [-1.17, 5.3, 47.2, 50.95, 1.07, 0.91, 56.67],
+    [0.29, 8.56, 95.92, 0, 0, 0, 111.44],
+    [-0.05, 8.26, 97.89, 0, 0, 0, 113.47],
+    [0.89, 11.02, 90.3, 0.27, 0.79, 0.94, 2.78],
+    [0.79, 12.87, 80.1, 0, 0, 0, 0],
     # [0.37, 16.22, 47.38, 0, 0, 0, 46.08],
-    # [0.06, 9.82, 95.76, 0.06, 0.18, 0.09, 0],
+    [0.06, 9.82, 95.76, 0.06, 0.18, 0.09, 0],
 ]
 # Standard deviations (set to None or 0 to remove error bars)
 data_std_dev = [
@@ -59,10 +62,10 @@ data_std_dev = [
     [None, None, None, None, None, None, None],
     [None, None, None, None, None, None, None],
     [None, None, None, None, None, None, None],
-    # [0.03, 1.02, 2.86, 0.15, 0.05, 0.01, None],
-    # [0.02, 0.42, 2.77, None, None, None, None],
+    [0.03, 1.02, 2.86, 0.15, 0.05, 0.01, None],
+    [0.02, 0.42, 2.77, None, None, None, None],
     # [0.01, 0.16, 1.3, None, None, None, 1.07],
-    # [0.2, 0.99, 1.07, 0.05, 0.15, 0.08, 9.47]
+    [0.2, 0.99, 1.07, 0.05, 0.15, 0.08, 9.47]
 ]
 
 bar_width = 0.08
@@ -116,11 +119,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax2.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -150,11 +153,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax3.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -186,11 +189,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax4.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -225,11 +228,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax5.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -264,11 +267,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax6.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -288,10 +291,15 @@ ax6.grid(axis='y', linestyle='--', alpha=0.7)
 ax6.set_ylabel('[m/s]', rotation=0)
 ax6.yaxis.set_label_coords(-0.2, 1.02)
 
-
 categories = ['braking']
-means = np.array(data_means)[:, 6:7]
-std_dev = np.array(data_std_dev)[:, 6:7]
+means = np.array(data_means)[3:, 6:7]
+std_dev = np.array(data_std_dev)[3:, 6:7]
+
+group_names = [
+    'MPC-SH', 'MPC-SH-uncert', "MPC-SH-relax", "ProDMP-MPC-SH", "ProDMP-MPC-SH-AD-Prox"
+]
+
+colors = ['#719fff', '#7dafe7', '#88c0d0', '#DB804E', '#BB602E']
 
 n_categories = len(categories)
 n_groups = len(group_names)
@@ -303,11 +311,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax7.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -315,8 +323,8 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars7.append(bar[0])
 ax7.set_yscale('log')
-ax7.set_ylim((0, 60))
-ax7.set_yticks([1, 10, 20, 40, 60])
+ax7.set_ylim((0, 120))
+ax7.set_yticks([1, 10, 20, 40, 60, 120])
 ax7.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax7.invert_yaxis()
 # ax7.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -332,13 +340,18 @@ ax7.yaxis.set_label_coords(-0.2, 1.02)
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
 
+group_names = [
+    'GA3C-CADRL', 'SAC', 'ProDMP', 'MPC-SH', 'MPC-SH-uncert', 'MPC-SH-relax',
+    'ProDMP-MPC-SH', 'ProDMP-MPC-SH-AD-Prox'
+]
+
 # Combine all bar objects and create single legend
 all_bars = bars1 + bars2 + bars3 + bars4 + bars5 + bars6 + bars7
 legend_ax.legend(
     handles=all_bars,
     labels=group_names,
     loc='upper center',
-    ncol=len(group_names),  # One column per group
+    ncol=len(group_names) // 2,  # One column per group
     bbox_to_anchor=(0.5, 0.),
     frameon=False,
     # handletextpad=0.5,

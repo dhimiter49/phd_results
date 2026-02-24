@@ -22,7 +22,7 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
 fig = plt.figure(figsize=(6, 1.5))
 gs = gridspec.GridSpec(
     2, 8, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 1, 0.7],
-    hspace=0.01, wspace=0.6
+    hspace=0.15, wspace=0.6
 )
 
 # Sample data
@@ -112,11 +112,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax2.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -146,11 +146,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax3.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -182,22 +182,30 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax4.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
         )
         if category_idx == 0:
             bars4.append(bar[0])
+ax4.set_yscale('log')
 ax4.set_ylim((0, 8.4))
+ax4.set_yticks([0.01, 0.1, 0.3, 0.5, 1, 4, 8])
+
+ax4.get_yaxis().set_major_formatter(
+    lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
+)
 ax4.tick_params(axis='y', which='both', labelsize=6, pad=0)
+# ax4.set_ylim((0, 8.4))
+# ax4.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax4.invert_yaxis()
-ax4.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
-ax4.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.1f'))
+# ax4.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
+# ax4.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.1f'))
 ax4.set_xticks(index + bar_width * (n_groups - 1) / 2, ['col. rate ($\\downarrow$)'])
 ax4.grid(axis='y', linestyle='--', alpha=0.7)
 ax4.set_ylabel('%', rotation=0)
@@ -218,11 +226,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax5.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -257,11 +265,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax6.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -296,11 +304,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax7.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -336,11 +344,11 @@ for group_idx in range(n_groups):
     # Loop over categories
     for category_idx in range(n_categories):
         bar = ax8.bar(
-            index[category_idx] + group_idx * bar_width,  # Position
-            means[group_idx][category_idx],              # Value
+            index[category_idx] + group_idx * bar_width,
+            means[group_idx][category_idx],
             bar_width,
             color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],        # Error bar (0 = no bar)
+            yerr=std_dev[group_idx][category_idx],
             capsize=1.5,
             error_kw={"elinewidth": 0.8},
             label=group_names[group_idx] if category_idx == 0 else ""
@@ -365,7 +373,7 @@ ax8.yaxis.set_label_coords(-0.2, 1.02)
 
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
-ggroup_names = [
+group_names = [
     'SAC', 'ProDMP', 'MPC-10', 'MPC-20', "MPC-SH-20", "ProDMP-MPC", "ProDMP-MPC-SH"
 ]
 # Combine all bar objects and create single legend
