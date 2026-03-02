@@ -5,7 +5,7 @@ import matplotlib.ticker as ticker
 import numpy as np
 import sys
 
-font = {'family': 'normal', 'size': 8}
+font = {'family': 'normal', 'size': 7}
 
 matplotlib.rc('font', **font)
 
@@ -19,7 +19,7 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
         'pgf.preamble': r'\usepackage{amsmath}\usepackage{amssymb}',
     })
 
-fig = plt.figure(figsize=(6, 1.5))
+fig = plt.figure(figsize=(6, 1.2))
 gs = gridspec.GridSpec(
     2, 7, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 0.7],
     hspace=0.15, wspace=0.6
@@ -34,38 +34,47 @@ data_categories = [
 ]
 group_names = [
     'GA3C-CADRL', 'SAC', 'ProDMP', 'MPC-SH', 'MPC-SH-uncert', "MPC-SH-relax",
-    'ProDMP-MPC-SH', 'ProDMP-MPC-SH-AD-Prox'
+    'ProDMP-MPC-SH', 'ProDMP-MPC-SH-AD', 'ProDMP-MPC-SH-AD-Prox'
 ]
 colors = [
-    '#b99aff', '#50b07b', '#dd7c99', '#719fff', '#7dafe7', '#88c0d0', '#DB804E', '#BB602E'
+    '#b99aff', '#50b07b', '#dd7c99', '#719fff', '#7dafe7', '#88c0d0', '#DB804E',
+    '#BB602E', '#9B400E'
 ]
 
 
 # Values for each group
 data_means = [
-    [0.95, 7.36, 99.84, 0.04, 1, 1, 0],
-    [0.45, 8.48, 71.43, 19.75, 1.38, 0.97, 0],
-    [0.79, 12.48, 80.1, 0.22, 0.81, 0.94, 0],
-    [-1.17, 5.3, 47.2, 50.95, 1.07, 0.91, 56.67],
-    [0.29, 8.56, 95.92, 0, 0, 0, 111.44],
-    [-0.05, 8.26, 97.89, 0, 0, 0, 113.47],
-    [0.89, 11.02, 90.3, 0.27, 0.79, 0.94, 2.78],
-    [0.79, 12.87, 80.1, 0, 0, 0, 0],
-    # [0.37, 16.22, 47.38, 0, 0, 0, 46.08],
-    [0.06, 9.82, 95.76, 0.06, 0.18, 0.09, 0],
+    [0.95, 7.36, 99.84, 0.04, 1, 1, 0],  # GA3C-CADRL
+    [0.45, 6.65, 71.43, 19.75, 1.38, 0.97, 0],  # SAC
+    [0.77, 12.75, 77.98, 0.04, 0.42, 0.59, 0],  # ProDMP
+    [-1.17, 5.3, 47.2, 50.95, 1.07, 0.91, 56.67],  # MPC-SH
+    [0.29, 8.56, 95.92, 0, 0, 0, 111.44],  # MPC-SH-uncert
+    [-0.05, 8.26, 97.89, 0, 0, 0, 113.47],  # MPC-SH-relax
+    [0.89, 11.02, 90.3, 0.27, 0.79, 0.94, 1.216],  # ProDMP-MPC-SH
+    # [0.61, 14.72, 62.51, 0, 0, 0, 20.26],  # ProDMP-MPC
+    [0.71, 13.61, 71.72, 0.0, 0.19, 0.13, 0.05],  # ProDMP-MPC-SH-AD
+    [0.51, 11.81, 85.72, 0.15, 0.3, 0.2, 1.5],  # ProDMP-MPC-SH-AD-Prox
+    # [0.64855, 13.1408, 76.504, 0.0 , 0.0 , 0.0 , 2.6426],  # ProDMP-MPC-SH-AD-relax0.8
+    # [0.709, 13.307, 72.62, 0.0 , 0.0 , 0.0 , 0.136]  # ProDMP-MPC-SH-AD sc0.5
+    # [0.7598, 12.278, 79.85, 0.0107, 0.086, 0.043, 0.344]  # ProDMP-MPC-SH-AD-noise
+    # [-1.3349, 7.8885, 69.0187, 29.317, 0.89, 0.59, 81.008]  # ProDMP-MPC-SH-AD-Prox
 ]
 # Standard deviations (set to None or 0 to remove error bars)
 data_std_dev = [
     [None, None, None, None, None, None, None],
     [0.07, 1.29, 4.59, 5.6, 0.13, 0.01, None],
-    [0.02, 0.29, 2.3, 0.13, 0.06, 0.03, None],
+    [0.04, 0.52, 4.26, 0.35, 0.47, 0.48, None],
     [None, None, None, None, None, None, None],
     [None, None, None, None, None, None, None],
     [None, None, None, None, None, None, None],
-    [0.03, 1.02, 2.86, 0.15, 0.05, 0.01, None],
-    [0.02, 0.42, 2.77, None, None, None, None],
-    # [0.01, 0.16, 1.3, None, None, None, 1.07],
-    [0.2, 0.99, 1.07, 0.05, 0.15, 0.08, 9.47]
+    [0.03, 1.02, 2.86, 0.15, 0.05, 0.01, 2.14],
+    # [0.03, 0.43, 4.41, 0.06, 0.53, 0.29, 4.53],
+    [0.05, 0.66, 5.26, 0, 0.377, 0.25, 0.0465],
+    [0.05, 0.66, 5.26, 0.016, 0.377, 0.25, 0.0465]
+    # [0.059486, 0.78, 5.9576, 0.0 , 0.0 , 0.0 , 0.727]  # ProDMP-MPC-SH-AD-relax0.8
+    # [0.074, 0.7985, 7.575, 0.0 , 0.0 , 0.0 , 0.099]  # ProDMP-MPC-SH-AD sc0.5
+    # [0.025, 0.526, 3.897, 0.02, 0.17, 0.086, 0.34]  # ProDMP-MPC-SH-AD-noise
+    # [0.2395, 0.382, 6.836, 6.7357, 0.036, 0.0136, 11.4]  # ProDMP-MPC-SH-AD-Prox
 ]
 
 bar_width = 0.08
@@ -95,7 +104,9 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars1.append(bar[0])
-ax1.set_ylim((45, 102))
+ax1.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
+ax1.set_ylim((40, 102))
+ax1.set_yticks([40, 50, 60, 70, 80, 90, 100])
 ax1.tick_params(axis='y', which='both', labelsize=6, pad=0)
 ax1.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
 ax1.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.0f'))
@@ -130,7 +141,8 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars2.append(bar[0])
-ax2.set_ylim((-1.8, 1.2))
+ax2.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
+ax2.set_ylim((-1.5, 1.2))
 ax2.tick_params(axis='y', which='both', labelsize=6, pad=0)
 ax2.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
 ax2.set_xticks(index + bar_width * (n_groups - 1) / 2, ['return ($\\uparrow$)'])
@@ -164,7 +176,8 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars2.append(bar[0])
-ax3.set_ylim((5, 13))
+ax3.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
+ax3.set_ylim((5, 18))
 ax3.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax3.invert_yaxis()
 ax3.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -200,6 +213,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars4.append(bar[0])
+ax4.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax4.set_yscale('log')
 ax4.set_ylim((0, 55))
 ax4.set_yticks([0.1, 1, 10, 20, 50])
@@ -239,6 +253,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars5.append(bar[0])
+ax5.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax5.set_ylim((0, 1.8))
 ax5.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax5.invert_yaxis()
@@ -278,6 +293,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars6.append(bar[0])
+ax6.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax6.set_ylim((0, 1.2))
 ax6.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax6.invert_yaxis()
@@ -296,10 +312,11 @@ means = np.array(data_means)[3:, 6:7]
 std_dev = np.array(data_std_dev)[3:, 6:7]
 
 group_names = [
-    'MPC-SH', 'MPC-SH-uncert', "MPC-SH-relax", "ProDMP-MPC-SH", "ProDMP-MPC-SH-AD-Prox"
+    'MPC-SH', 'MPC-SH-uncert', "MPC-SH-relax", "ProDMP-MPC-SH", "ProDMP-MPC-SH-AD",
+    "ProDMP-MPC-SH-AD-Prox"
 ]
 
-colors = ['#719fff', '#7dafe7', '#88c0d0', '#DB804E', '#BB602E']
+colors = ['#719fff', '#7dafe7', '#88c0d0', '#DB804E', '#BB602E', '#9B400E']
 
 n_categories = len(categories)
 n_groups = len(group_names)
@@ -322,9 +339,10 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars7.append(bar[0])
+ax7.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax7.set_yscale('log')
 ax7.set_ylim((0, 120))
-ax7.set_yticks([1, 10, 20, 40, 60, 120])
+ax7.set_yticks([1, 10, 60, 120])
 ax7.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax7.invert_yaxis()
 # ax7.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -342,7 +360,7 @@ legend_ax.axis('off')  # Hide axes
 
 group_names = [
     'GA3C-CADRL', 'SAC', 'ProDMP', 'MPC-SH', 'MPC-SH-uncert', 'MPC-SH-relax',
-    'ProDMP-MPC-SH', 'ProDMP-MPC-SH-AD-Prox'
+    'ProDMP-MPC-SH', 'ProDMP-MPC-SH-AD', 'ProDMP-MPC-SH-AD-Prox'
 ]
 
 # Combine all bar objects and create single legend
@@ -351,7 +369,7 @@ legend_ax.legend(
     handles=all_bars,
     labels=group_names,
     loc='upper center',
-    ncol=len(group_names) // 2,  # One column per group
+    ncol=len(group_names) // 2 + 1,  # One column per group
     bbox_to_anchor=(0.5, 0.),
     frameon=False,
     # handletextpad=0.5,
@@ -368,4 +386,3 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
     plt.savefig('temp.pgf', bbox_inches='tight')
 else:
     plt.show()
-

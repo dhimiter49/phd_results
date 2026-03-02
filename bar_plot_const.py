@@ -19,9 +19,9 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
         'pgf.preamble': r'\usepackage{amsmath}\usepackage{amssymb}',
     })
 
-fig = plt.figure(figsize=(6, 1.5))
+fig = plt.figure(figsize=(6, 1.2))
 gs = gridspec.GridSpec(
-    2, 8, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 1, 0.7],
+    2, 8, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 0.28, 1, 0.7],
     hspace=0.15, wspace=0.6
 )
 
@@ -86,6 +86,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars1.append(bar[0])
+ax1.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax1.set_ylim((90, 100))
 ax1.tick_params(axis='y', which='both', labelsize=6, pad=0)
 ax1.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -123,6 +124,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars2.append(bar[0])
+ax2.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax2.set_ylim((8, 10.2))
 ax2.tick_params(axis='y', which='both', labelsize=6, pad=2)
 ax2.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
@@ -157,6 +159,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars2.append(bar[0])
+ax3.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax3.set_ylim((6.1, 7.5))
 ax3.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax3.invert_yaxis()
@@ -193,9 +196,10 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars4.append(bar[0])
+ax4.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax4.set_yscale('log')
-ax4.set_ylim((0, 8.4))
-ax4.set_yticks([0.01, 0.1, 0.3, 0.5, 1, 4, 8])
+ax4.set_ylim((0, 8.8))
+ax4.set_yticks([0.01, 0.1, 0.2, 0.5, 1, 4, 8])
 
 ax4.get_yaxis().set_major_formatter(
     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
@@ -237,6 +241,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars5.append(bar[0])
+ax5.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax5.set_ylim((1.0, 1.8))
 ax5.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax5.invert_yaxis()
@@ -252,8 +257,12 @@ ax5.yaxis.set_label_coords(-0.2, 1.02)
 
 
 categories = ['col. agent speed']
-means = np.array(data_means)[:, 5:6]
-std_dev = np.array(data_std_dev)[:, 5:6]
+means = np.array(data_means)[:2, 5:6]
+std_dev = np.array(data_std_dev)[:2, 5:6]
+
+
+group_names = ['SAC', 'ProDMP']
+colors = ['#50b07b', '#dd7c99']
 
 n_categories = len(categories)
 n_groups = len(group_names)
@@ -276,6 +285,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars6.append(bar[0])
+ax6.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax6.set_ylim((0, 1.1))
 ax6.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax6.invert_yaxis()
@@ -293,6 +303,11 @@ ax6.yaxis.set_label_coords(-0.2, 1.02)
 categories = ['col. area']
 means = np.array(data_means)[:, 6:7]
 std_dev = np.array(data_std_dev)[:, 6:7]
+
+group_names = [
+    'SAC', 'ProDMP', 'MPC-10', 'MPC-20', "MPC-SH-20", "ProDMP-MPC", "ProDMP-MPC-SH"
+]
+colors = ['#50b07b', '#dd7c99', '#618FCF', '#719fff', '#88c0d0', '#ecbe7b', '#DB804E']
 
 n_categories = len(categories)
 n_groups = len(group_names)
@@ -315,6 +330,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars7.append(bar[0])
+ax7.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax7.set_ylim((10, 80))
 ax7.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax7.invert_yaxis()
@@ -355,6 +371,7 @@ for group_idx in range(n_groups):
         )
         if category_idx == 0:
             bars8.append(bar[0])
+ax8.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax8.set_yscale('log')
 ax8.set_ylim((0, 50))
 ax8.set_yticks([0.5, 1, 6, 10, 30, 50])
