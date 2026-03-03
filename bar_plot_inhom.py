@@ -41,12 +41,12 @@ colors = ['#b99aff', '#50b07b', '#777777', '#88c0d0', '#DB804E', '#9B400E']
 
 # Values for each group
 data_means = [
-    [0.24, 7.9, 97.53, 2.0, 0.96, 0.7, 0.0],
-    [0.29, 9.01, 87.73, 9.3, 1.11, 0.95, 0.0],
-    [-0.58, 8.25, 94.93, 4.5, 1.04, 0.39, 0.0],
-    [0.0, 10.0, 94.3, 1.4, 1.1, 0.35, 23.8],
-    [0.56, 15.18, 66.6, 0.27, 0.91, 0.31, 1.2],
-    [0.39, 13.2, 85.6, 0.5, 1.01, 0.42, 1.8]
+    [0.4547, 7.96, 98.8, 1.0, 1.15, 0.7, 0.0],
+    [0.55, 8.68, 92.8, 5.4, 1.19, 0.95, 0.0],
+    [-0.204, 7.98, 96., 3.4, 1.25, 0.45, 0.0],
+    [0.5, 9.27, 97, 1.4, 0.92, 0.2, 17.4],
+    [0.5, 15.46, 61.4, 0.4, 0.99, 0.15, 1.2],
+    [0.48, 15.85, 53.8, 0.2, 0.8, 0., 1.]
 ]
 # Standard deviations (set to None or 0 to remove error bars)
 data_std_dev = [
@@ -86,7 +86,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars1.append(bar[0])
 ax1.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax1.set_ylim((55, 100))
+ax1.set_ylim((50, 100))
 ax1.tick_params(axis='y', which='both', labelsize=6, pad=0)
 ax1.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
 ax1.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.0f'))
@@ -122,7 +122,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars2.append(bar[0])
 ax2.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax2.set_ylim((-0.8, 0.8))
+ax2.set_ylim((-0.3, 0.65))
 ax2.tick_params(axis='y', which='both', labelsize=6, pad=0)
 ax2.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
 ax2.set_xticks(index + bar_width * (n_groups - 1) / 2, ['return ($\\uparrow$)'])
@@ -195,8 +195,8 @@ for group_idx in range(n_groups):
             bars4.append(bar[0])
 ax4.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax4.set_yscale('log')
-ax4.set_ylim((0, 10))
-ax4.set_yticks([0.1, 1, 5, 10])
+ax4.set_ylim((0, 7))
+ax4.set_yticks([0.1, 0.2, 1, 5])
 ax4.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax4.invert_yaxis()
 ax4.get_yaxis().set_major_formatter(
@@ -234,7 +234,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars5.append(bar[0])
 ax5.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax5.set_ylim((0., 1.2))
+ax5.set_ylim((0., 1.3))
 ax5.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax5.invert_yaxis()
 ax5.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))

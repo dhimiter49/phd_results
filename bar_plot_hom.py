@@ -52,12 +52,11 @@ data_means = [
     [-0.05, 8.26, 97.89, 0, 0, 0, 113.47],  # MPC-SH-relax
     [0.89, 11.02, 90.3, 0.27, 0.79, 0.94, 1.216],  # ProDMP-MPC-SH
     # [0.61, 14.72, 62.51, 0, 0, 0, 20.26],  # ProDMP-MPC
-    [0.71, 13.61, 71.72, 0.0, 0.19, 0.13, 0.05],  # ProDMP-MPC-SH-AD
-    [0.51, 11.81, 85.72, 0.15, 0.3, 0.2, 1.5],  # ProDMP-MPC-SH-AD-Prox
+    [0.71, 13.61, 71.72, 0.0, 0., 0., 0.05],  # ProDMP-MPC-SH-AD
+    [-1.336, 7.913, 69.544, 28.816, 0.902, 0.59, 80.888]  # ProDMP-MPC-SH-AD-Prox
     # [0.64855, 13.1408, 76.504, 0.0 , 0.0 , 0.0 , 2.6426],  # ProDMP-MPC-SH-AD-relax0.8
     # [0.709, 13.307, 72.62, 0.0 , 0.0 , 0.0 , 0.136]  # ProDMP-MPC-SH-AD sc0.5
-    # [0.7598, 12.278, 79.85, 0.0107, 0.086, 0.043, 0.344]  # ProDMP-MPC-SH-AD-noise
-    # [-1.3349, 7.8885, 69.0187, 29.317, 0.89, 0.59, 81.008]  # ProDMP-MPC-SH-AD-Prox
+    # [0.7616, 12.268, 79.95, 0.0107, 0.086, 0.043, 0.336]  # ProDMP-MPC-SH-AD-noise
 ]
 # Standard deviations (set to None or 0 to remove error bars)
 data_std_dev = [
@@ -69,12 +68,11 @@ data_std_dev = [
     [None, None, None, None, None, None, None],
     [0.03, 1.02, 2.86, 0.15, 0.05, 0.01, 2.14],
     # [0.03, 0.43, 4.41, 0.06, 0.53, 0.29, 4.53],
-    [0.05, 0.66, 5.26, 0, 0.377, 0.25, 0.0465],
-    [0.05, 0.66, 5.26, 0.016, 0.377, 0.25, 0.0465]
+    [0.05, 0.66, 5.26, None, None, None, 0.0465],
+    [0.237, 0.41, 7.333, 7.116, 0.029, 0.007, 11.33]  # ProDMP-MPC-SH-AD-Prox
     # [0.059486, 0.78, 5.9576, 0.0 , 0.0 , 0.0 , 0.727]  # ProDMP-MPC-SH-AD-relax0.8
     # [0.074, 0.7985, 7.575, 0.0 , 0.0 , 0.0 , 0.099]  # ProDMP-MPC-SH-AD sc0.5
-    # [0.025, 0.526, 3.897, 0.02, 0.17, 0.086, 0.34]  # ProDMP-MPC-SH-AD-noise
-    # [0.2395, 0.382, 6.836, 6.7357, 0.036, 0.0136, 11.4]  # ProDMP-MPC-SH-AD-Prox
+    # [0.022, 0.508, 3.7356, 0.021333, 0.1726, 0.0863, 0.349]  # ProDMP-MPC-SH-AD-noise
 ]
 
 bar_width = 0.08
@@ -372,8 +370,8 @@ legend_ax.legend(
     ncol=len(group_names) // 2 + 1,  # One column per group
     bbox_to_anchor=(0.5, 0.),
     frameon=False,
-    # handletextpad=0.5,
-    columnspacing=0.2,
+    handletextpad=0.2,
+    columnspacing=0.1,
     fontsize=6,
 )
 
