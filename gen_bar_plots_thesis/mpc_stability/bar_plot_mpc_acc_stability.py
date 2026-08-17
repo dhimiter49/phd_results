@@ -349,7 +349,7 @@ for group_idx in range(n_groups):
             bars8.append(bar[0])
 ax8.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 # ax8.set_yscale('log')
-ax8.set_ylim((40, 70))
+ax8.set_ylim((50, 90))
 # ax8.set_yticks([0.5, 1, 6, 10, 30, 50])
 # ax8.get_yaxis().set_major_formatter(ticker.ScalarFormatter())
 # ax8.get_yaxis().set_major_formatter(
