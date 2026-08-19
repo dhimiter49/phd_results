@@ -192,7 +192,7 @@ for group_idx in range(n_groups):
 ax4.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax4.set_yscale('log')
 ax4.set_ylim((0, 45))
-ax4.set_yticks([0.01, 0.1, 0.2, 0.5, 1, 4, 8, 40])
+ax4.set_yticks([0.5, 1, 2, 6, 40])
 
 ax4.get_yaxis().set_major_formatter(
     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
@@ -380,7 +380,7 @@ legend_ax.legend(
     frameon=False,
     # handletextpad=0.5,
     columnspacing=1.5,
-    fontsize=9,
+    fontsize=8,
 )
 
 # Customize the plot

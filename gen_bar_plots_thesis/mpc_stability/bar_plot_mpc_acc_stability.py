@@ -313,7 +313,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars7.append(bar[0])
 ax7.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax7.set_ylim((40, 80))
+ax7.set_ylim((55, 75))
 ax7.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax7.invert_yaxis()
 ax7.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))

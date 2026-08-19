@@ -192,7 +192,7 @@ for group_idx in range(n_groups):
 ax4.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax4.set_yscale('log')
 ax4.set_ylim((0, 35))
-ax4.set_yticks([0.01, 0.1, 0.2, 0.5, 1, 4, 8, 30])
+ax4.set_yticks([1, 2, 8, 30])
 
 ax4.get_yaxis().set_major_formatter(
     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
@@ -352,12 +352,12 @@ for group_idx in range(n_groups):
 ax8.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax8.set_yscale('log')
 ax8.set_ylim((40, 320))
-ax8.set_yticks([40, 60, 140, 300])
-# ax8.get_yaxis().set_major_formatter(ticker.ScalarFormatter())
+ax8.set_yticks([40, 60, 140, 200, 300])
+ax8.get_yaxis().set_major_formatter(ticker.ScalarFormatter())
 # ax8.get_yaxis().set_major_formatter(
 #     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
 # )
-ax8.tick_params(axis='y', which='both', labelsize=6, pad=0)
+# ax8.tick_params(axis='y', which='both', labelsize=5, pad=0)
 # ax8.invert_yaxis()
 # ax8.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
 ax8.set_xticks(index + bar_width * (n_groups - 1) / 2, ['braking ($\\downarrow$)'])
@@ -380,7 +380,7 @@ legend_ax.legend(
     frameon=False,
     # handletextpad=0.5,
     columnspacing=1.5,
-    fontsize=9,
+    fontsize=8,
 )
 
 # Customize the plot
