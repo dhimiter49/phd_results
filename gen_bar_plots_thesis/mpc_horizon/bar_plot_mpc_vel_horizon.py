@@ -22,7 +22,7 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
 fig = plt.figure(figsize=(6, 1.2))
 gs = gridspec.GridSpec(
     2, 8, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 1, 1],
-    hspace=0.3, wspace=2.5
+    hspace=0.3, wspace=1.5
 )
 
 # Sample data

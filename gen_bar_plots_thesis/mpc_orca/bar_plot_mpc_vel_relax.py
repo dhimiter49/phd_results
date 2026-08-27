@@ -22,7 +22,7 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
 fig = plt.figure(figsize=(6, 1.2))
 gs = gridspec.GridSpec(
     2, 8, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 1, 1],
-    hspace=0.3, wspace=2.5
+    hspace=0.3, wspace=2.0
 )
 
 # Sample data
@@ -33,17 +33,16 @@ data_categories = [
     'col. area',
     'braking'
 ]
-group_names = ['$N=11$', '$N=15$', '$N=20$', '$N= 25$', '$N=30$', '$N=40$']
-colors = ['#DB804E', '#EB905E', '#FBA06E', '#FBB07E', '#FBC08E', '#FBD09E']
+group_names = ['$r_u=0$', '$r_u=0.2$', '$r_u=0.5$', '$r_u=0.8$', '$r_u=1$']
+colors = ['#50b07b', '#70c09b', '#90d0bb', '#b0e0db', '#c0ffeb']
 
 # Values for each group
 data_means = [
-    [1.6493643785566345,6.787080536912751,59.6,29.3,1.0365190763176046,0.0,54.46,315.8],
-    [4.2860646928389095,7.007476635514019,74.9,8.3,1.172540667061765,0.0,64.48,141.8],
-    [4.967213888194389,7.041497461928935,78.8,2.9,1.2496488369034742,0.0,67.6,63.6],
-    [4.9567052568962815,7.022940430925222,78.9,2.3,1.2492628024464631,0.0,63.28,62.7],
-    [4.892156487682479,7.029531051964512,78.9,2,1.2587627984745362,0.0,71.46,59.5],
-    [4.51433505201189,7.111196911196912,77.7,3.9,1.174367433864093,0.0,71.46,127.4]
+    [-6.027415058465775,8.706103286384977,21.3,35.2,1.3442416784516062,0.0,5.02,4650.3],
+    [-4.267291216719899,8.603703703703705,29.7,35.8,1.3266621818254656,0.0,5.0,3527.6],
+    [-1.9345380195339261,8.415778251599146,46.9,34.6,1.30216143949813,0.0,5.14,1727.8],
+    [1.978371596584486,8.455203619909504,66.3,25.7,1.186261609675466,0.2251137646603931,6.6,702.2],
+    [2.965786854259978,8.121879815100154,64.9,32.0,1.233677953405388,0.7999735117352254,5.06,259.5],
 ]
 # Standard deviations (set to None or 0 to remove error bars)
 data_std_dev = [
@@ -83,7 +82,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars1.append(bar[0])
 ax1.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax1.set_ylim((50, 85))
+ax1.set_ylim((15, 75))
 ax1.tick_params(axis='y', which='both', labelsize=6, pad=0)
 ax1.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
 ax1.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.0f'))
@@ -120,7 +119,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars2.append(bar[0])
 ax2.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax2.set_ylim((0., 6.))
+ax2.set_ylim((-7, 4))
 ax2.tick_params(axis='y', which='both', labelsize=6, pad=2)
 ax2.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
 ax2.set_xticks(index + bar_width * (n_groups - 1) / 2, ['return ($\\uparrow$)'])
@@ -154,7 +153,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars2.append(bar[0])
 ax3.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax3.set_ylim((6, 8.5))
+ax3.set_ylim((7.5, 9))
 ax3.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax3.invert_yaxis()
 ax3.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -190,9 +189,9 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars4.append(bar[0])
 ax4.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax4.set_yscale('log')
-ax4.set_ylim((0, 35))
-ax4.set_yticks([0.01, 0.1, 0.2, 0.5, 1, 4, 8, 30])
+# ax4.set_yscale('log')
+ax4.set_ylim((20, 40))
+# ax4.set_yticks([0.01, 0.5, 1, 6, 40])
 
 ax4.get_yaxis().set_major_formatter(
     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
@@ -234,7 +233,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars5.append(bar[0])
 ax5.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax5.set_ylim((0.8, 1.4))
+ax5.set_ylim((1.0, 1.4))
 ax5.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax5.invert_yaxis()
 ax5.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -315,7 +314,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars7.append(bar[0])
 ax7.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax7.set_ylim((40, 80))
+ax7.set_ylim((0, 10))
 ax7.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax7.invert_yaxis()
 ax7.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -351,8 +350,11 @@ for group_idx in range(n_groups):
             bars8.append(bar[0])
 ax8.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax8.set_yscale('log')
-ax8.set_ylim((40, 320))
-ax8.set_yticks([40, 60, 140, 300])
+ax8.set_ylim((0, 5000))
+ax8.set_yticks([250, 700, 1700, 3500, 4500])
+ax8.set_yticklabels(['250', '700', '1700', '3500', '4500'])
+ax8.yaxis.set_minor_locator(ticker.NullLocator())
+ax8.yaxis.set_minor_formatter(ticker.NullFormatter())
 # ax8.get_yaxis().set_major_formatter(ticker.ScalarFormatter())
 # ax8.get_yaxis().set_major_formatter(
 #     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
@@ -368,7 +370,7 @@ ax8.yaxis.set_label_coords(-0.2, 1.1)
 
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
-group_names = ['$N=11$', '$N=15$', '$N=20$', '$N= 25$', '$N=30$', '$N=40$']
+group_names = ['$r_u=0$', '$r_u=0.2$', '$r_u=0.5$', '$r_u=0.8$', '$r_u=1$']
 # Combine all bar objects and create single legend
 all_bars = bars1 + bars2 + bars3 + bars4 + bars5 + bars6 + bars7
 legend_ax.legend(

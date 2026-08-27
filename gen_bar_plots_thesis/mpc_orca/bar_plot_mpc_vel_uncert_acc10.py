@@ -22,7 +22,7 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
 fig = plt.figure(figsize=(6, 1.2))
 gs = gridspec.GridSpec(
     2, 8, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 1, 1],
-    hspace=0.3, wspace=2.5
+    hspace=0.3, wspace=2.0
 )
 
 # Sample data
@@ -38,8 +38,8 @@ colors = ['#DB804E', '#FBA06E', '#50b07b', '#70d09b']
 
 # Values for each group
 data_means = [
-    [1.995831352338819,6.9977430555555555,57.6,41.4,1.2786859650045077,0.9384035059828288,4.65,50.1],
     [1.6921038676178768,6.90090579710145,55.2,43.9,1.2538044218615207,0.9516907317934982,5.45,153.3],
+    [1.995831352338819,6.9977430555555555,57.6,41.4,1.2786859650045077,0.9384035059828288,4.65,50.1],
     [-5.720835952424522,7.63130699088146,32.9,24.9,1.2667047327526832,0.0,6.18,3733.6],
     [1.0175363789472691,7.461152416356878,53.8,22.6,1.3078571327692294,0.0,5.22,550.8],
 ]
@@ -230,7 +230,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars5.append(bar[0])
 ax5.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax5.set_ylim((0.8, 1.4))
+ax5.set_ylim((1.1, 1.4))
 ax5.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax5.invert_yaxis()
 ax5.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -348,8 +348,8 @@ for group_idx in range(n_groups):
 ax8.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax8.set_yscale('log')
 ax8.set_ylim((0, 4500))
-ax8.set_yticks([200, 1500, 4000])
-# ax8.get_yaxis().set_major_formatter(ticker.ScalarFormatter())
+ax8.set_yticks([150, 1500, 4000])
+ax8.get_yaxis().set_major_formatter(ticker.ScalarFormatter())
 # ax8.get_yaxis().set_major_formatter(
 #     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
 # )
@@ -364,7 +364,7 @@ ax8.yaxis.set_label_coords(-0.2, 1.1)
 
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
-group_names = ['$N=11$', '$N=15$', '$N=20$', '$N= 25$', '$N=30$', '$N=40$']
+group_names = ['Nominal', 'Nominal H.S.', 'Uncertainty', 'Uncertainty H.S']
 # Combine all bar objects and create single legend
 all_bars = bars1 + bars2 + bars3 + bars4 + bars5 + bars6 + bars7
 legend_ax.legend(
@@ -376,7 +376,7 @@ legend_ax.legend(
     frameon=False,
     # handletextpad=0.5,
     columnspacing=1.5,
-    fontsize=9,
+    fontsize=8,
 )
 
 # Customize the plot

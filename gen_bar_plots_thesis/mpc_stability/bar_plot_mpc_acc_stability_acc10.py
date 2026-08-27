@@ -22,7 +22,7 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
 fig = plt.figure(figsize=(6, 1.2))
 gs = gridspec.GridSpec(
     2, 8, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 1, 1],
-    hspace=0.3, wspace=2.5
+    hspace=0.3, wspace=2.0
 )
 
 # Sample data
@@ -34,7 +34,7 @@ data_categories = [
     'braking'
 ]
 group_names = ['$c_g=0$', '$c_g=0.1$', '$c_g=0.2$', '$c_g=0.4$', '$c_g=1$']
-colors = ['#DB804E', '#EB905E', '#FBA06E', '#FBB07E', '#FBB08E']
+colors = ['#DB804E', '#EB905E', '#FBA06E', '#FBB07E', '#FBC08E']
 
 # Values for each group
 data_means = [
