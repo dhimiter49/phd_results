@@ -33,7 +33,7 @@ data_categories = [
     'col. area',
     'braking'
 ]
-group_names = ['Vel.', 'Vel. H.S.']
+group_names = ['Vel.', 'Vel. HS']
 colors = ['#DB804E', '#FBA06E']
 
 # Values for each group
@@ -360,7 +360,7 @@ ax8.yaxis.set_label_coords(-0.2, 1.1)
 
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
-group_names = ['Vel.', 'Vel. H.S.']
+group_names = ['Vel.', 'Vel. HS']
 # Combine all bar objects and create single legend
 all_bars = bars1 + bars2 + bars3 + bars4 + bars5 + bars6 + bars7
 legend_ax.legend(
