@@ -19,7 +19,7 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
         'pgf.preamble': r'\usepackage{amsmath}\usepackage{amssymb}',
     })
 
-fig = plt.figure(figsize=(2.2, 1.2))
+fig = plt.figure(figsize=(2.2, 1.6))
 gs = gridspec.GridSpec(
     2, 3, height_ratios=[5, 1], width_ratios=[1, 1, 1],
     hspace=0.15, wspace=3.0

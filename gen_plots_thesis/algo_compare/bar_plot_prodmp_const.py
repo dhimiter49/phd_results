@@ -34,7 +34,7 @@ data_categories = [
     'braking'
 ]
 group_names = [
-    'SAC', 'ProDMP', 'MPC-10', 'MPC-20', "MPC-SH-20", "ProDMP-MPC", "ProDMP-MPC-SH"
+    'SAC', 'ProDMP', 'MPC-10', 'MPC-20', "MPC-HS-20", "ProDMP-MPC", "ProDMP-MPC-HS"
 ]
 colors = ['#50b07b', '#dd7c99', '#618FCF', '#719fff', '#88c0d0', '#ecbe7b', '#DB804E']
 
@@ -377,9 +377,7 @@ categories = ['braking']
 means = np.array(data_means)[2:, 11:12]
 std_dev = np.array(data_std_dev)[2:, 11:12]
 
-group_names = [
-    'MPC-10', 'MPC-20', "MPC-SH-20", "ProDMP-MPC", "ProDMP-MPC-SH"
-]
+group_names = ['MPC-10', 'MPC-20', "MPC-HS-20", "ProDMP-MPC", "ProDMP-MPC-HS"]
 colors = ['#618FCF', '#719fff', '#88c0d0', '#ecbe7b', '#DB804E']
 n_categories = len(categories)
 n_groups = len(group_names)
@@ -422,7 +420,7 @@ ax8.yaxis.set_label_coords(-0.2, 1.02)
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
 group_names = [
-    'SAC', 'ProDMP', 'MPC-10', 'MPC-20', "MPC-SH-20", "ProDMP-MPC", "ProDMP-MPC-SH"
+    'SAC', 'ProDMP', 'MPC-10', 'MPC-20', "MPC-HS-20", "ProDMP-MPC", "ProDMP-MPC-HS"
 ]
 # Combine all bar objects and create single legend
 all_bars = bars1 + bars2 + bars3 + bars4 + bars5 + bars7

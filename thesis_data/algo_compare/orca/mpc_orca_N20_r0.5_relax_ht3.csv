@@ -1,0 +1,2 @@
+return,ttg,ttg_to,success_rate,col_rate,col_rate_passive,col_speed,col_agent_speed,col_intersection_area,col_intersection_percent,col_severity_index,braking_instances,freezing_instances
+4.535094290580322,7.807160493827162,8.928008088978768,810,11,64,1.2308930929209547,0.19166199919658344,0.0048742871248391795,0.97,0.004553105553340358,1966,3389
