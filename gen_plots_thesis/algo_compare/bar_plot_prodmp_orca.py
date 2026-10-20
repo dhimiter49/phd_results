@@ -34,14 +34,14 @@ data_categories = [
     'braking'
 ]
 group_names = [
-    'SAC', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS", "ProDMP-MPC-HS-DA",
-    "ProDMP-MPC-HS-DA-Prox"
+    'SAC', 'ProDMP', 'MPC-HS-Uncert', 'MPC-HS-Relax', "ProDMP-MPC-HS", "ProDMP-MPC-HS-DA",
+    "ProDMP-MPC-HS-Prox-Relax"
 ]
 colors = ['#50b07b', '#dd7c99', '#618FCF', '#719fff', '#ecbe7b', '#DB804E', '#BB602E']
 
 # Values for each group
 data_means = [
-    [3.4791570199999997, 6.445729843528812, 9.709772756438323, 52.02, 8.46, 2.8, 1.6426446678183158, 0.9195763418313332, 0.019351897290846232, 3.848, 0.016989731148270414, 0, 22786.4]
+    [3.4791570199999997, 6.445729843528812, 9.709772756438323, 52.02, 8.46, 2.8, 1.6426446678183158, 0.9195763418313332, 0.019351897290846232, 3.848, 0.016989731148270414, 0, 22786.4],
     [6.5850144844, 7.591177836004552, 8.46041019760001, 74.62, 13.64, 4.180000000000001, 1.3538610440964391, 0.9646392895605629, 0.011474908807366435, 2.28, 0.010473869894813453, 0.0, 1795.6],
 
     [1.3926620166200923, 7.5898778359511345, 10.327, 57.3, 0.0, 16.1, 1.2415945636026016, 0.0, 0.0015409447635179605, 0.31, 0.0012584237186422092, 751.4, 8876.0],
@@ -179,7 +179,7 @@ for group_idx in range(n_groups):
             bars3.append(bar[0])
             bars3.append(bar_[0])
 ax3.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax3.set_ylim((6, 15))
+ax3.set_ylim((5, 12))
 ax3.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax3.invert_yaxis()
 ax3.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -232,8 +232,8 @@ for group_idx in range(n_groups):
             bars4.append(bar_[0])
 ax4.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax4.set_yscale('log')
-ax4.set_ylim((0, 30.))
-ax4.set_yticks([4, 8, 15, 25])
+ax4.set_ylim((0, 22.))
+ax4.set_yticks([0.01, 1., 2., 4., 8, 15, 20])
 
 ax4.get_yaxis().set_major_formatter(
     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
@@ -360,7 +360,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars7.append(bar[0])
 ax7.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax7.set_ylim((0, 20))
+ax7.set_ylim((0, 10))
 ax7.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax7.invert_yaxis()
 ax7.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -376,8 +376,8 @@ means = np.array(data_means)[2:, 11:12]
 std_dev = np.array(data_std_dev)[2:, 11:12]
 
 group_names = [
-    'MPC-HS-uncert', 'MPC-HS-AD', "ProDMP-MPC-HS", "ProDMP-MPC-HS-AD",
-    "ProDMP-MPC-HS-AD-Prox"
+    'MPC-HS-Uncert', 'MPC-HS-AD', "ProDMP-MPC-HS", "ProDMP-MPC-HS-AD",
+    "ProDMP-MPC-HS-Prox-Relax"
 ]
 colors = ['#618FCF', '#719fff', '#ecbe7b', '#DB804E', '#BB602E']
 n_categories = len(categories)
@@ -421,8 +421,8 @@ ax8.yaxis.set_label_coords(-0.2, 1.02)
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
 group_names = [
-    'SAC', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS", "ProDMP-MPC-HS-DA",
-    "ProDMP-MPC-HS-DA-Prox"
+    'SAC', 'ProDMP', 'MPC-HS-Uncert', 'MPC-HS-Relax', "ProDMP-MPC-HS", "ProDMP-MPC-HS-DA",
+    "ProDMP-MPC-HS-Prox-Relax"
 ]
 # Combine all bar objects and create single legend
 all_bars = bars1 + bars2 + bars3 + bars4 + bars5 + bars7

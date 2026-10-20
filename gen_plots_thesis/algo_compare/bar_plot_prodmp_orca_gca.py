@@ -34,13 +34,14 @@ data_categories = [
     'braking'
 ]
 group_names = [
-    'SAC', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS",
-    "ProDMP-MPC-HS-DA-Prox"
+    'SAC', 'ProDMP', 'MPC-HS-Uncert', 'MPC-HS-Relax', "ProDMP-MPC-HS",
+    "ProDMP-MPC-HS-Prox-Relax"
 ]
 colors = ['#50b07b', '#dd7c99', '#618FCF', '#719fff', '#ecbe7b', '#BB602E']
 
 # Values for each group
 data_means = [
+    [-1.9629322, 6.318539325842695, 12.502409638554218, 17.8, 8.7, 2.3, 1.6214642085242637, 0.9328090775721144, 0.020376618304306843, 4.05, 0.016493192835248128, 0, 43458.0],
     [-4.660701497, 10.164287731855582, 12.713305745984952, 28.560000000000002, 14.219999999999999, 4.16, 1.2228367355412635, 0.9357233928344748, 0.013546172841691604, 2.6959999999999997, 0.010483156515481156, 0.0, 23983.8],
 
     [-15.411983344631532, 8.338157894736844, 12.277077077077077, 30.4, 0.0, 45.4, 1.1752018472224235, 0.0020842758970033085, 0.005303176998959934, 1.06, 0.003140224307143071, 2403.8, 15926.0],
@@ -52,7 +53,7 @@ data_means = [
  ]
 # Standard deviations (set to None or 0 to remove error bars)
 data_std_dev = [
-    [0.3265324168368256, 0.06635549445124198, 0.1426168362804593, 1.7715529910222838, 1.3965672200076877, 0.48744230427815777, 0.03536016785788578, 0.009958226055188476, 0.0013913398568252242, 0.27688264662127166, 0.0013069854862156846, 0, 1421.1014601357638],
+    [0.15695295494085168, 1.0151200667901312, 0.008226233004639245, 0.08291561975888499, 1.4974979131871937, 0.95, 0.08940883201478099, 0.03046246860340894, 0.0033821283917406793, 0.6726626197433601, 0.0011845266240120271, 0, 1567.362753162139],
     [0.30322753231847394, 0.5535899639657961, 0.2656477798514259, 2.417105707245755, 1.0166612021711068, 1.1603447763488228, 0.05707858250548293, 0.01477417197367797, 0.0011473823365602159, 0.22773669006113176, 0.0006071631184021533, 0.0, 1246.6304023246025],
     [None, None, None, None, None, None, None, None, None, None, None, None, None],
     [None, None, None, None, None, None, None, None, None, None, None, None, None],
@@ -89,7 +90,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars1.append(bar[0])
 ax1.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax1.set_ylim((20, 70))
+ax1.set_ylim((5, 65))
 ax1.tick_params(axis='y', which='both', labelsize=6, pad=0)
 ax1.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
 ax1.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.0f'))
@@ -127,7 +128,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars2.append(bar[0])
 ax2.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax2.set_ylim((-18, 5))
+ax2.set_ylim((-18, 3))
 ax2.tick_params(axis='y', which='both', labelsize=6, pad=2)
 ax2.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
 ax2.set_xticks(index + bar_width * (n_groups - 1) / 2, ['return ($\\uparrow$)'])
@@ -178,7 +179,7 @@ for group_idx in range(n_groups):
             bars3.append(bar[0])
             bars3.append(bar_[0])
 ax3.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax3.set_ylim((6, 15))
+ax3.set_ylim((5, 15))
 ax3.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax3.invert_yaxis()
 ax3.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -232,7 +233,7 @@ for group_idx in range(n_groups):
 ax4.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax4.set_yscale('log')
 ax4.set_ylim((0, 50.))
-ax4.set_yticks([4, 8, 15, 25, 35, 50])
+ax4.set_yticks([1., 5., 8., 15., 25, 35, 50])
 
 ax4.get_yaxis().set_major_formatter(
     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
@@ -275,7 +276,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars5.append(bar[0])
 ax5.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax5.set_ylim((1.0, 1.8))
+ax5.set_ylim((0.5, 1.8))
 ax5.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax5.invert_yaxis()
 ax5.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -375,7 +376,7 @@ means = np.array(data_means)[2:, 11:12]
 std_dev = np.array(data_std_dev)[2:, 11:12]
 
 group_names = [
-    'MPC-HS-uncert', 'MPC-HS-AD', "ProDMP-MPC-HS",
+    'MPC-HS-Uncert', 'MPC-HS-AD', "ProDMP-MPC-HS",
     "ProDMP-MPC-HS-AD-Prox"
 ]
 colors = ['#618FCF', '#719fff', '#ecbe7b', '#BB602E']
@@ -420,8 +421,8 @@ ax8.yaxis.set_label_coords(-0.2, 1.02)
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
 group_names = [
-    'SAC', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS",
-    "ProDMP-MPC-HS-DA-Prox"
+    'SAC', 'ProDMP', 'MPC-HS-Uncert', 'MPC-HS-Relax', "ProDMP-MPC-HS",
+    "ProDMP-MPC-HS-Prox-Relax"
 ]
 # Combine all bar objects and create single legend
 all_bars = bars1 + bars2 + bars3 + bars4 + bars5 + bars7

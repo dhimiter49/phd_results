@@ -19,9 +19,9 @@ if len(sys.argv) > 1 and "pgf" == sys.argv[1]:
         'pgf.preamble': r'\usepackage{amsmath}\usepackage{amssymb}',
     })
 
-fig = plt.figure(figsize=(6, 1.6))
+fig = plt.figure(figsize=(6, 1.8))
 gs = gridspec.GridSpec(
-    2, 7, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 1, 0.7],
+    2, 6, height_ratios=[8, 1], width_ratios=[1, 1, 1, 1, 1, 0.7],
     hspace=0.15, wspace=0.6
 )
 
@@ -30,36 +30,34 @@ data_categories = [
     'return', 'TTG', 'success rate',
     'col. rate',
     'col. speed', 'col. agent speed',
-    'col. area',
     'braking'
 ]
 group_names = [
-    'SAC', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS", "ProDMP-MPC-HS-DA",
-    "ProDMP-MPC-HS-DA-Prox"
+    'GA3C-CADRL', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS-Prox-Relax",
+    "ProDMP-MPC-HS-Prox-Relax-GCA"
 ]
 colors = ['#50b07b', '#dd7c99', '#618FCF', '#719fff', '#ecbe7b', '#DB804E', '#BB602E']
 
 # Values for each group
+# return, ttg, ttg_w_to, success, col_not_passive, col_passive, col speed, col agent speed, braking
 data_means = [
-    [3.2916796400000004, 6.459178017869358, 9.629202960595574, 52.14, 10.04, 3.4799999999999995, 1.767795229018007, 0.9486001081877982, 0.015207340635959337, 3.0260000000000007, 0.013561157785500549, 0, 21452.8],
-    [1.3926620166200923, 7.5898778359511345, 10.327, 57.3, 0.0, 16.1, 1.2415945636026016, 0.0, 0.0015409447635179605, 0.31, 0.0012584237186422092, 751.4, 8876.0],
+    [0.9535772593147739, 7.3633333333333235, 7.383519701810427, 99.83999999999999, 0.04, 0.0, 1.0, 1.0, 0.0],
+    [0.39208306054653247, 9.133253333333322, 11.57601004408052, 70.87111111111112, 15.38756241016798, 7.963548700943131, 0.984153584413205, 0.8605499683997652, 0.0],
 
-    [1.3926620166200923, 7.5898778359511345, 10.327, 57.3, 0.0, 16.1, 1.2415945636026016, 0.0, 0.0015409447635179605, 0.31, 0.0012584237186422092, 751.4, 8876.0],
-    [4.535094290580322, 7.807160493827162, 8.928008088978768, 81.0, 1.1, 6.4, 1.2308930929209547, 0.19166199919658344, 0.0048742871248391795, 0.97, 0.004553105553340358, 196.6, 3389.0],
+    [0.353923451811398, 8.809093333333319, 9.245028190671439, 95.94666666666667, 0, 0, 0.0, 0.0, 204.14666666666665],
+    [0.008607995595203905, 8.509119999999987, 9.145894206549107, 94.13333333333334, 2.666666666666667, 0.0, 0.867505751285315, 0.6300255306810141, 200.07999999999998],
 
-    [5.676061949199999, 8.304278124875783, 10.301389438808291, 62.2, 4.1, 1.5400000000000003, 1.0777115573690879, 0.888779812431532, 0.013722070288759852, 2.73, 0.009561890901890241, 4.859999999999999, 12403.2],
-    [5.7997811401999995, 8.355603976440722, 10.355760318136692, 62.0, 3.8200000000000003, 1.08, 1.0675471051588024, 0.9060251264742257, 0.011274893398715785, 2.244, 0.008999331670782382, 4.4799999999999995, 12756.0],
-    [5.7997811401999995, 8.355603976440722, 10.355760318136692, 62.0, 3.8200000000000003, 1.08, 1.0675471051588024, 0.9060251264742257, 0.011274893398715785, 2.244, 0.008999331670782382, 4.4799999999999995, 12756.0],
+    [0.38772870434036766, 10.57611555555554, 11.084694930937028, 94.03555555555556, 0, 0, 0.0, 0.0, 64.69777777777777 ]
+    [0.7446931698114355, 13.159222222222212, 14.469932297261133, 75.65777777777778, 24.342222222222222, 0, 0, 0.0, 0.0, 0.43555555555555553]
  ]
 # Standard deviations (set to None or 0 to remove error bars)
 data_std_dev = [
-    [0.3265324168368256, 0.06635549445124198, 0.1426168362804593, 1.7715529910222838, 1.3965672200076877, 0.48744230427815777, 0.03536016785788578, 0.009958226055188476, 0.0013913398568252242, 0.27688264662127166, 0.0013069854862156846, 0, 1421.1014601357638],
-    [0.22089668004599558, 0.08083533226638402, 0.08757515411389197, 0.7833262411026453, 0.8518215775618742, 0.2315167380558045, 0.07711395032237946, 0.0297687263409891, 0.008016645736738699, 1.5950222568980033, 0.007926827428057953, 0.0, 288.3528394172667],
-    [None, None, None, None, None, None, None, None, None, None, None, None, None],
-    [None, None, None, None, None, None, None, None, None, None, None, None, None],
-    [0.258740539800452, 0.1424578990932487, 0.25559759470730575, 2.6321094202179363, 1.129601699715435, 0.1854723699099141, 0.06982007196625263, 0.013994236054556922, 0.003555785060395941, 0.7064842531861555, 0.0020614463823059566, 1.3676256797823008, 1538.1452987283094],
-    [0.27547414093750267, 0.1718019412640484, 0.2653099221557321, 2.4058262613912915, 1.0186265262597474, 0.4707440918375928, 0.053631197554555296, 0.015852489197840915, 0.0010623518978933946, 0.21058015101143793, 0.0009296695834271131, 1.0476640682967036, 1700.345376680867],
-    [0.054365361932499856, 0.008610856431193891, 0.007437902930262217, 0.07483314773547914, 0.0, 0.10198039027185571, 0.05093880123953489, 0.0, 0.07388874253043465, 14.699038063764581, 0.07562067337915715, 0.10198039027185571, 11.593101396951552]
+    [None, None, None, None, None, None, None, None, None],
+    [0.017649859339574962, 0.5606028965187254, 0.5549648242956289, 2.175400062539937, 0.5971614627213083, 0.7972641258330234, 0.004106442577658756, 0.03335253049004951, 0.0],
+    [None, None, None, None, None, None, None, None, None],
+    [None, None, None, None, None, None, None, None, None],
+    [0.29413106630087044, 0.6811756829424401, 0.8577452546777643, 2.7033988666304425, 0, 0, 0.0, 0.0, 36.196118201258905 ]
+    [0.03598443328639295, 0.8131907908850466, 0.8305260105230863, 4.300867555318939, 0, 0, 0.0, 0.0, 0.2921863095803307]
 ]
 
 bar_width = 0.08
@@ -90,7 +88,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars1.append(bar[0])
 ax1.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax1.set_ylim((50, 85))
+ax1.set_ylim((65, 100))
 ax1.tick_params(axis='y', which='both', labelsize=6, pad=0)
 ax1.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
 ax1.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.0f'))
@@ -128,9 +126,9 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars2.append(bar[0])
 ax2.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax2.set_ylim((0, 7))
+ax2.set_ylim((-0.2, 1.2))
 ax2.tick_params(axis='y', which='both', labelsize=6, pad=2)
-ax2.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
+# ax2.yaxis.set_major_locator(ticker.MaxNLocator(integer=True))
 ax2.set_xticks(index + bar_width * (n_groups - 1) / 2, ['return ($\\uparrow$)'])
 ax2.grid(axis='y', linestyle='--', alpha=0.7, linewidth=0.5)
 ax2.set_ylabel('$\\mathbb{R}$', rotation=0)
@@ -233,11 +231,11 @@ for group_idx in range(n_groups):
 ax4.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
 ax4.set_yscale('log')
 ax4.set_ylim((0, 30.))
-ax4.set_yticks([4, 8, 15, 25])
-
-ax4.get_yaxis().set_major_formatter(
-    lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
-)
+ax4.set_yticks([0.001, 0.04, 3, 14, 25])
+ax4.set_yticklabels(['0', '0.04', '3', '14', '25'])
+# ax4.get_yaxis().set_major_formatter(
+#     lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
+# )
 ax4.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax4.set_ylim((0, 8.4))
 # ax4.tick_params(axis='y', which='both', labelsize=6, pad=0)
@@ -276,7 +274,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars5.append(bar[0])
 ax5.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax5.set_ylim((1.0, 1.8))
+ax5.set_ylim((0.4, 1.2))
 ax5.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax5.invert_yaxis()
 ax5.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -334,10 +332,15 @@ ax5.yaxis.set_label_coords(-0.2, 1.02)
 # ax6.yaxis.set_label_coords(-0.2, 1.02)
 
 
-categories = ['col. area']
-means = np.array(data_means)[:, 9:10]
-std_dev = np.array(data_std_dev)[:, 9:10]
+categories = ['braking']
+means = np.array(data_means)[2:, 8:9]
+std_dev = np.array(data_std_dev)[2:, 8:9]
 
+group_names = [
+    'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS-Prox-Relax",
+    "ProDMP-MPC-HS-Prox-Relax-GCA"
+]
+colors = ['#618FCF', '#719fff', '#ecbe7b', '#DB804E', '#BB602E']
 n_categories = len(categories)
 n_groups = len(group_names)
 index = np.arange(n_categories)
@@ -360,69 +363,27 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars7.append(bar[0])
 ax7.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax7.set_ylim((0, 20))
+ax7.set_yscale('log')
+ax7.set_ylim((0, 250))
+ax7.set_yticks([0.01, 20, 100, 200])
+# ax7.get_yaxis().set_major_formatter(ticker.ScalarFormatter())
+ax7.get_yaxis().set_major_formatter(
+    lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
+)
 ax7.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax7.invert_yaxis()
-ax7.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
-ax7.yaxis.set_major_formatter(ticker.FormatStrFormatter('%.0f'))
-ax7.set_xticks(index + bar_width * (n_groups - 1) / 2, ['col. area ($\\downarrow$)'])
+# ax7.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
+ax7.set_xticks(index + bar_width * (n_groups - 1) / 2, ['braking ($\\downarrow$)'])
 ax7.grid(axis='y', linestyle='--', alpha=0.7, linewidth=0.5)
 ax7.set_ylabel('%', rotation=0)
 ax7.yaxis.set_label_coords(-0.2, 1.02)
 
 
-categories = ['braking']
-means = np.array(data_means)[2:, 11:12]
-std_dev = np.array(data_std_dev)[2:, 11:12]
-
-group_names = [
-    'MPC-HS-uncert', 'MPC-HS-AD', "ProDMP-MPC-HS", "ProDMP-MPC-HS-AD",
-    "ProDMP-MPC-HS-AD-Prox"
-]
-colors = ['#618FCF', '#719fff', '#ecbe7b', '#DB804E', '#BB602E']
-n_categories = len(categories)
-n_groups = len(group_names)
-index = np.arange(n_categories)
-
-ax8 = plt.subplot(gs[6])
-bars8 = []
-for group_idx in range(n_groups):
-    # Loop over categories
-    for category_idx in range(n_categories):
-        bar = ax8.bar(
-            index[category_idx] + group_idx * bar_width,
-            means[group_idx][category_idx],
-            bar_width,
-            color=colors[group_idx],
-            yerr=std_dev[group_idx][category_idx],
-            capsize=1.5,
-            error_kw={"elinewidth": 0.8},
-            label=group_names[group_idx] if category_idx == 0 else ""
-        )
-        if category_idx == 0:
-            bars8.append(bar[0])
-ax8.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax8.set_yscale('log')
-ax8.set_ylim((0, 800))
-ax8.set_yticks([5, 100, 400, 750])
-# ax8.get_yaxis().set_major_formatter(ticker.ScalarFormatter())
-ax8.get_yaxis().set_major_formatter(
-    lambda x, _: '0' if x == 0 else f'{int(x)}' if x == int(x) else f'{x:.1f}'
-)
-ax8.tick_params(axis='y', which='both', labelsize=6, pad=0)
-# ax8.invert_yaxis()
-# ax8.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
-ax8.set_xticks(index + bar_width * (n_groups - 1) / 2, ['braking ($\\downarrow$)'])
-ax8.grid(axis='y', linestyle='--', alpha=0.7, linewidth=0.5)
-ax8.set_ylabel('%', rotation=0)
-ax8.yaxis.set_label_coords(-0.2, 1.02)
-
-
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
 group_names = [
-    'SAC', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS", "ProDMP-MPC-HS-DA",
-    "ProDMP-MPC-HS-DA-Prox"
+    'GA3C-CADRL', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS-Prox-Relax",
+    "ProDMP-MPC-HS-Prox-Relax-GCA"
 ]
 # Combine all bar objects and create single legend
 all_bars = bars1 + bars2 + bars3 + bars4 + bars5 + bars7
