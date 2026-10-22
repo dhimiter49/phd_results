@@ -33,7 +33,7 @@ data_categories = [
     'col. area',
     'braking'
 ]
-group_names = ['Nominal', 'Nominal HS', 'Uncertainty', 'Uncertainty HS']
+group_names = ['Standard', 'Standard HS', 'Uncertainty', 'Uncertainty HS']
 colors = ['#DB804E', '#FBA06E', '#50b07b', '#70d09b']
 
 # Values for each group
@@ -364,7 +364,7 @@ ax8.yaxis.set_label_coords(-0.2, 1.1)
 
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
-group_names = ['Nominal', 'Nominal HS', 'Uncertainty', 'Uncertainty HS']
+group_names = ['Standard', 'Standard HS', 'Uncertainty', 'Uncertainty HS']
 # Combine all bar objects and create single legend
 all_bars = bars1 + bars2 + bars3 + bars4 + bars5 + bars6 + bars7
 legend_ax.legend(

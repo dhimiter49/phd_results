@@ -33,7 +33,7 @@ data_categories = [
     'braking'
 ]
 group_names = [
-    'GA3C-CADRL', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS-Prox-Relax",
+    'GA3C-CADRL', 'ProDMP-Prox', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS-Prox-Relax",
     "ProDMP-MPC-HS-Prox-Relax-GCA"
 ]
 colors = ['#50b07b', '#dd7c99', '#618FCF', '#719fff', '#ecbe7b', '#DB804E', '#BB602E']
@@ -47,8 +47,8 @@ data_means = [
     [0.353923451811398, 8.809093333333319, 9.245028190671439, 95.94666666666667, 0, 0, 0.0, 0.0, 204.14666666666665],
     [0.008607995595203905, 8.509119999999987, 9.145894206549107, 94.13333333333334, 2.666666666666667, 0.0, 0.867505751285315, 0.6300255306810141, 200.07999999999998],
 
-    [0.38772870434036766, 10.57611555555554, 11.084694930937028, 94.03555555555556, 0, 0, 0.0, 0.0, 64.69777777777777 ]
-    [0.7446931698114355, 13.159222222222212, 14.469932297261133, 75.65777777777778, 24.342222222222222, 0, 0, 0.0, 0.0, 0.43555555555555553]
+    [0.38772870434036766, 10.57611555555554, 11.084694930937028, 94.03555555555556, 0, 0, 0.0, 0.0, 64.69777777777777 ],
+    [0.3987682792716281 , 11.573819999999987 , 12.586678221659808 , 83.94666666666666 , 0.016666666666666666 , 0.0 , 0.27351186117371845 , 0.15239743404225287 , 14.09 ]
  ]
 # Standard deviations (set to None or 0 to remove error bars)
 data_std_dev = [
@@ -56,8 +56,8 @@ data_std_dev = [
     [0.017649859339574962, 0.5606028965187254, 0.5549648242956289, 2.175400062539937, 0.5971614627213083, 0.7972641258330234, 0.004106442577658756, 0.03335253049004951, 0.0],
     [None, None, None, None, None, None, None, None, None],
     [None, None, None, None, None, None, None, None, None],
-    [0.29413106630087044, 0.6811756829424401, 0.8577452546777643, 2.7033988666304425, 0, 0, 0.0, 0.0, 36.196118201258905 ]
-    [0.03598443328639295, 0.8131907908850466, 0.8305260105230863, 4.300867555318939, 0, 0, 0.0, 0.0, 0.2921863095803307]
+    [0.29413106630087044, 0.6811756829424401, 0.8577452546777643, 2.7033988666304425, 0, 0, 0.0, 0.0, 36.196118201258905 ],
+    [ 0.4246167870221474 , 1.2124486267054815 , 1.7135073327964385 , 10.350295755301989 , 0.02886751345948129 , 0.0 , 0.4737364400256057 , 0.2639600987043088 , 19.232704495785875 ]
 ]
 
 bar_width = 0.08
@@ -274,7 +274,7 @@ for group_idx in range(n_groups):
         if category_idx == 0:
             bars5.append(bar[0])
 ax5.set_xlim((-bar_width / 2, bar_width * n_groups - bar_width / 2))
-ax5.set_ylim((0.4, 1.2))
+ax5.set_ylim((0.0, 1.2))
 ax5.tick_params(axis='y', which='both', labelsize=6, pad=0)
 # ax5.invert_yaxis()
 ax5.yaxis.set_major_locator(ticker.MaxNLocator(nbins='auto'))
@@ -382,7 +382,7 @@ ax7.yaxis.set_label_coords(-0.2, 1.02)
 legend_ax = plt.subplot(gs[1, :])
 legend_ax.axis('off')  # Hide axes
 group_names = [
-    'GA3C-CADRL', 'ProDMP', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS-Prox-Relax",
+    'GA3C-CADRL', 'ProDMP-Prox', 'MPC-HS-uncert', 'MPC-HS-relax', "ProDMP-MPC-HS-Prox-Relax",
     "ProDMP-MPC-HS-Prox-Relax-GCA"
 ]
 # Combine all bar objects and create single legend
